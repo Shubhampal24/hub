@@ -143,3 +143,50 @@ CREATE POLICY "Org update app status"      ON applications FOR UPDATE USING (
 -- Run in Dashboard > Storage > New Bucket:
 -- Bucket name: highlights  (public: false, file size limit: 200 MB)
 -- Policy: authenticated users can upload to their own folder (<user_id>/*)
+
+-- ─── HANDLE NEW USER TRIGGER ──────────────────
+-- IMPORTANT: Run this in Supabase SQL Editor.
+-- This trigger auto-creates a profiles row when a new user signs up.
+-- Without it, signUp() creates an auth user but NO profile row — logins
+-- will fail silently because there's no `role` in the profiles table.
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO public.profiles (id, username, role)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.raw_user_meta_data->>'username', split_part(NEW.email, '@', 1)),
+    COALESCE((NEW.raw_user_meta_data->>'role')::user_role, 'player')
+  )
+  ON CONFLICT (id) DO NOTHING;
+
+  -- For org users, also create org_profiles row
+  IF COALESCE(NEW.raw_user_meta_data->>'role', 'player') = 'org' THEN
+    INSERT INTO public.org_profiles (id, org_name)
+    VALUES (
+      NEW.id,
+      COALESCE(NEW.raw_user_meta_data->>'username', 'My Organization')
+    )
+    ON CONFLICT (id) DO NOTHING;
+  END IF;
+
+  -- For player users, also create player_profiles row
+  IF COALESCE(NEW.raw_user_meta_data->>'role', 'player') = 'player' THEN
+    INSERT INTO public.player_profiles (id)
+    VALUES (NEW.id)
+    ON CONFLICT (id) DO NOTHING;
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+-- Attach trigger to auth.users
+CREATE OR REPLACE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
+

@@ -1,0 +1,345 @@
+﻿{
+  "users": [
+    {
+      "id": "p1",
+      "username": "Shroud_Jr",
+      "fullName": "Michael \"Shroud_Jr\" Anderson",
+      "email": "player@prodraft.gg",
+      "password": "password123",
+      "role": "player",
+      "avatar": ""
+    },
+    {
+      "id": "o1",
+      "username": "TeamLiquidHR",
+      "fullName": "Team Liquid HR",
+      "email": "org@prodraft.gg",
+      "password": "password123",
+      "role": "org",
+      "avatar": ""
+    },
+    {
+      "id": "a1",
+      "username": "admin",
+      "fullName": "Platform Admin",
+      "email": "admin@prodraft.gg",
+      "password": "password123",
+      "role": "admin",
+      "avatar": ""
+    }
+  ],
+  "feed": {
+    "profileSummary": {
+      "username": "Shroud_Jr",
+      "title": "Professional Valorant Player • Radiant #42",
+      "avatar": "",
+      "profileViews": 1242,
+      "impressions": 8500
+    },
+    "recent": [
+      { "label": "VCT Challengers Qualifiers", "icon": "Trophy", "color": "text-primary" },
+      { "label": "Esports Hiring Network", "icon": "Users", "color": "text-secondary" },
+      { "label": "Valorant Pro Scrims", "icon": "Gamepad2", "color": "text-accent" }
+    ],
+    "hashtags": ["#Valorant", "#Esports", "#ProDraft", "#Recruiting"],
+    "trendingTopics": [
+      { "title": "VCT Masters Madrid Finals", "meta": "12.4K posts" },
+      { "title": "League Patch 14.6 Meta", "meta": "8.2K posts" },
+      { "title": "New CS2 Map Pool?", "meta": "5.1K posts" },
+      { "title": "Esports Winter Roster Mania", "meta": "2.3K posts" }
+    ],
+    "suggestions": [
+      { "name": "G2 Esports", "type": "Organization", "avatar": "", "page": "org-profile" },
+      { "name": "TenZ", "type": "Pro Player", "avatar": "", "page": "profile" },
+      { "name": "Fnatic", "type": "Organization", "avatar": "", "page": "org-profile" }
+    ]
+  },
+  "posts": [
+    {
+      "id": "1",
+      "authorId": "p1",
+      "authorName": "Shroud_Jr",
+      "authorAvatar": "",
+      "authorTitle": "Professional Valorant Player • Radiant #42",
+      "content": "Just hit a crazy 1v5 clutch in the VCT Challengers qualifiers! The grind never stops.",
+      "video": "",
+      "likes": 1242,
+      "comments": 84,
+      "shares": 45,
+      "createdAt": "2h ago",
+      "type": "highlight"
+    },
+    {
+      "id": "2",
+      "authorId": "o1",
+      "authorName": "Team Liquid",
+      "authorAvatar": "",
+      "authorTitle": "Professional Esports Organization",
+      "content": "We are officially looking for a new Duelist to join our Academy roster. If you are Radiant and have tournament experience, apply now!",
+      "likes": 3500,
+      "comments": 420,
+      "shares": 1200,
+      "createdAt": "5h ago",
+      "type": "recruitment"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "1",
+      "orgId": "o1",
+      "orgName": "Team Liquid",
+      "orgLogo": "",
+      "title": "Professional Valorant Entry Fragger",
+      "game": "Valorant",
+      "role": "Duelist",
+      "rank": "Radiant",
+      "rankRequirement": "Radiant",
+      "salary": "$5,000 - $8,000 / mo",
+      "type": "Full-time",
+      "location": "Remote / Utrecht, NL",
+      "description": "Tier-1 trial and league play position.",
+      "postedAt": "2h ago",
+      "applicants": 42,
+      "new": 12,
+      "status": "Active"
+    },
+    {
+      "id": "2",
+      "orgId": "o2",
+      "orgName": "G2 Esports",
+      "orgLogo": "",
+      "title": "League of Legends Academy Mid Laner",
+      "game": "League of Legends",
+      "role": "Mid Lane",
+      "rank": "Challenger",
+      "rankRequirement": "Challenger",
+      "salary": "$3,000 - $4,500 / mo",
+      "type": "Contract",
+      "location": "Berlin, DE",
+      "description": "Academy roster opening for spring split.",
+      "postedAt": "5h ago",
+      "applicants": 15,
+      "new": 3,
+      "status": "Active"
+    }
+  ],
+  "players": [
+    {
+      "id": "p1",
+      "username": "Shroud_Jr",
+      "avatar": "",
+      "game": "Valorant",
+      "role": "Duelist",
+      "rank": "Radiant",
+      "country": "USA",
+      "rating": 4.9,
+      "isPro": true,
+      "tags": ["Entry Fragger", "Clutch King"]
+    },
+    {
+      "id": "p2",
+      "username": "Faker_Fanboy",
+      "avatar": "",
+      "game": "League of Legends",
+      "role": "Mid Lane",
+      "rank": "Challenger",
+      "country": "South Korea",
+      "rating": 4.7,
+      "isPro": false,
+      "tags": ["Playmaker", "High APM"]
+    }
+  ],
+  "playerProfile": {
+    "id": "p1",
+    "username": "Shroud_Jr",
+    "fullName": "Michael \"Shroud_Jr\" Anderson",
+    "email": "shroud_jr@example.com",
+    "role": "player",
+    "avatar": "",
+    "banner": "",
+    "bio": "Professional Valorant Duelist with 5+ years of competitive experience.",
+    "country": "USA",
+    "primaryGame": "Valorant",
+    "rank": "Radiant #42",
+    "roleType": "Duelist / Entry Fragger",
+    "followersCount": 12400,
+    "followingCount": 842,
+    "experience": [
+      {
+        "id": "e1",
+        "teamName": "Sentinels Academy",
+        "role": "Starting Duelist",
+        "startDate": "Jan 2023",
+        "current": true,
+        "description": "Leading the academy roster in VCT Challengers.",
+        "logo": ""
+      }
+    ],
+    "achievements": [
+      { "id": "a1", "title": "1st Place", "placement": "1st", "tournament": "VCT Challengers NA Split 1", "date": "Feb 2024" }
+    ],
+    "skills": [
+      { "name": "Entry Fragging", "endorsements": 42 },
+      { "name": "Operator Mastery", "endorsements": 28 }
+    ],
+    "recommendations": [
+      {
+        "id": "r1",
+        "name": "Coach \"Zonic\" Miller",
+        "role": "Head Coach @ Sentinels Academy",
+        "avatar": "",
+        "content": "Michael is one of the most disciplined duelists I have ever coached.",
+        "date": "Dec 2023"
+      }
+    ],
+    "highlights": [
+      "",
+      ""
+    ],
+    "stats": {
+      "kda": "1.42",
+      "winRate": "68%"
+    }
+  },
+  "organizationProfile": {
+    "id": "o1",
+    "name": "Team Liquid",
+    "logo": "",
+    "banner": "",
+    "description": "Team Liquid is a world-renowned professional esports organization.",
+    "location": "Utrecht, Netherlands",
+    "games": ["Valorant", "League of Legends", "Dota 2", "CS2", "Apex Legends"],
+    "followersCount": 1250000,
+    "website": "teamliquid.com",
+    "twitter": "@TeamLiquid",
+    "instagram": "@teamliquid",
+    "roster": [
+      { "playerId": "p1", "name": "S1mple_Jr", "avatar": "", "role": "Captain" },
+      { "playerId": "p2", "name": "ZywOo_Fan", "avatar": "", "role": "Entry" }
+    ],
+    "achievements": [
+      "The International 2017 Champions (Dota 2)",
+      "VCT Masters Reykjavik Finalists (Valorant)"
+    ],
+    "stats": { "globalRank": "#3", "winRate": "68%" }
+  },
+  "notifications": {
+    "tabs": [
+      { "id": "all", "label": "All", "count": 12 },
+      { "id": "mentions", "label": "Mentions", "count": 2 },
+      { "id": "jobs", "label": "Jobs", "count": 5 }
+    ],
+    "items": [
+      {
+        "id": "1",
+        "type": "job",
+        "title": "New Job Match",
+        "content": "Team Liquid is looking for a Valorant Duelist. Your profile is a 98% match!",
+        "time": "2m ago",
+        "unread": true,
+        "icon": "Briefcase",
+        "color": "text-primary",
+        "bg": "bg-primary/10"
+      }
+    ]
+  },
+  "network": {
+    "stats": [
+      { "label": "Connections", "count": 842, "icon": "Users" },
+      { "label": "Following & Followers", "count": "12.4K", "icon": "UserCheck" }
+    ],
+    "pendingRequests": [
+      {
+        "id": "1",
+        "name": "Coach \"Zonic\" Miller",
+        "role": "Head Coach @ Sentinels Academy",
+        "avatar": "",
+        "mutualConnections": 12
+      }
+    ],
+    "suggestedPeople": [
+      {
+        "id": "s1",
+        "name": "TenZ",
+        "role": "Pro Player @ Sentinels",
+        "avatar": "",
+        "game": "Valorant",
+        "mutualConnections": 150
+      }
+    ]
+  },
+  "messaging": {
+    "chats": [
+      { "id": "1", "name": "Team Liquid", "avatar": "", "lastMsg": "We would love to schedule a trial with you next week.", "time": "10:42 AM", "unread": 2, "online": true, "profilePage": "org-profile" },
+      { "id": "2", "name": "G2 Esports", "avatar": "", "lastMsg": "Thanks for the application!", "time": "Yesterday", "unread": 0, "online": false, "profilePage": "org-profile" }
+    ],
+    "messagesByChat": {
+      "1": [
+        { "id": "1", "sender": "them", "text": "Hey Shroud_Jr, we saw your recent highlights from the VCT qualifiers.", "time": "10:30 AM" },
+        { "id": "2", "sender": "me", "text": "Thanks! I appreciate the interest.", "time": "10:35 AM" }
+      ],
+      "2": [
+        { "id": "1", "sender": "them", "text": "Thanks for the application! We will review it soon.", "time": "Yesterday" }
+      ]
+    }
+  },
+  "playerDashboard": {
+    "welcomeName": "Shroud_Jr",
+    "globalRank": "#1,242",
+    "profileCompletion": 85,
+    "recommendedJobs": [
+      { "team": "Fnatic Academy", "role": "Valorant Duelist", "location": "London, UK", "salary": "$4k - $6k", "logo": "" }
+    ],
+    "recentHighlights": [
+      { "title": "Insane 1v5 Clutch vs Team Liquid", "views": "1.2K", "date": "2 days ago", "image": "" }
+    ],
+    "applicationStatus": [
+      { "team": "Team Liquid", "role": "Duelist", "status": "Under Review", "color": "bg-blue-500" }
+    ],
+    "analytics": {
+      "profileViews": 1420,
+      "trend": "+12%",
+      "bars": [40, 70, 45, 90, 65, 80, 55]
+    }
+  },
+  "organizationDashboard": {
+    "orgName": "Team Liquid",
+    "stats": [
+      { "label": "Active Jobs", "value": "4", "icon": "Briefcase", "color": "text-blue-500" },
+      { "label": "Total Applicants", "value": "156", "icon": "Users", "color": "text-purple-500" }
+    ],
+    "activeJobs": [
+      { "title": "Professional Valorant Duelist", "applicants": 42, "new": 12, "status": "Active", "posted": "2d ago" }
+    ],
+    "recentApplicants": [
+      { "name": "Shroud_Jr", "avatar": "", "role": "Valorant Duelist", "score": 98, "status": "Pending" }
+    ],
+    "roster": [
+      { "name": "S1mple_Jr", "role": "Captain / AWP", "avatar": "" }
+    ],
+    "marketInsights": [
+      { "label": "Top Skill Demand", "title": "Aggressive Entry Fragging", "detail": "Requested by 65% of Tier 1 Orgs this month." }
+    ],
+    "savedPlayersCount": 12,
+    "savedPlayers": [
+      "",
+      ""
+    ]
+  },
+  "adminDashboard": {
+    "stats": [
+      { "label": "Total Users", "value": "54,231", "change": "+12%", "trend": "up", "icon": "Users", "color": "text-primary" },
+      { "label": "Organizations", "value": "1,242", "change": "+5%", "trend": "up", "icon": "Building2", "color": "text-secondary" }
+    ],
+    "rows": [
+      { "name": "Shroud_Jr", "email": "shroud@pro.com", "status": "Active", "role": "Player", "date": "Oct 12, 2024", "reports": 0, "avatar": "" },
+      { "name": "Team Liquid", "email": "contact@liquid.com", "status": "Verified", "role": "Organization", "date": "Sep 24, 2024", "reports": 2, "avatar": "" }
+    ],
+    "totalCount": 54231
+  },
+  "config": {
+    "games": ["Valorant", "League of Legends", "CS2", "Dota 2", "Apex Legends", "Fortnite", "Overwatch 2", "Rocket League"],
+    "jobTypes": ["Full-time", "Contract", "Part-time", "Freelance"]
+  }
+}
+

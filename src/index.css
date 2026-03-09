@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-primary: #00f2ff;
+  --color-secondary: #7000ff;
+  --color-accent: #ff00e5;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #020617;
+    --card: #ffffff;
+    --card-foreground: #020617;
+    --popover: #ffffff;
+    --popover-foreground: #020617;
+    --primary-foreground: #ffffff;
+    --secondary: #f8fafc;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #f1f5f9;
+    --ring: #00f2ff;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: #02040a;
+    --foreground: #f8fafc;
+    --card: #0d1117;
+    --card-foreground: #f8fafc;
+    --popover: #0d1117;
+    --popover-foreground: #f8fafc;
+    --primary-foreground: #02040a;
+    --secondary: #161b22;
+    --secondary-foreground: #f8fafc;
+    --muted: #161b22;
+    --muted-foreground: #8b949e;
+    --accent: #161b22;
+    --accent-foreground: #f8fafc;
+    --destructive: #da3633;
+    --destructive-foreground: #f8fafc;
+    --border: #30363d;
+    --input: #0d1117;
+    --ring: #00f2ff;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply transition-colors duration-300;
+  }
+}
+
+@utility bg-background { background-color: var(--background); }
+@utility text-foreground { color: var(--foreground); }
+@utility bg-card { background-color: var(--card); }
+@utility text-card-foreground { color: var(--card-foreground); }
+@utility bg-muted { background-color: var(--muted); }
+@utility text-muted-foreground { color: var(--muted-foreground); }
+@utility border-border { border-color: var(--border); }
+@utility bg-primary { background-color: var(--color-primary); }
+@utility bg-secondary { background-color: var(--color-secondary); }
+@utility bg-destructive { background-color: var(--destructive); }
+@utility text-destructive-foreground { color: var(--destructive-foreground); }
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply backdrop-blur-md bg-white/5 border border-white/10;
+}
+
+.glass-light {
+  @apply backdrop-blur-md bg-black/5 border border-black/10;
+}
+

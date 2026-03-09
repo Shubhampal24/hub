@@ -1,0 +1,8 @@
+{
+  "name": "ProDraft Esports",
+  "description": "A professional esports recruitment platform for gaming athletes and organizations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
