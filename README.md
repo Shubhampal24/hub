@@ -16,7 +16,9 @@ This contains everything you need to run your app locally.
 2. Configure env vars in `.env.local` (see `.env.example`).
 3. In Supabase SQL Editor, run:
    `supabase/app_schema.sql`
-4. Start API server:
-   `npm run dev:api`
-5. Start frontend:
+4. Start both the API server and frontend together:
    `npm run dev`
+
+If you want to run them separately instead:
+- API only: `npm run dev:api`
+- Frontend only: `npm run dev:web`
