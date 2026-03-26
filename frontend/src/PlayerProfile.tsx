@@ -1,16 +1,50 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Card, Avatar, Badge } from './components/UI';
 import { apiGet } from './api';
 
+function mapPlayerProfile(profile: any) {
+  if (!profile) {
+    return null;
+  }
+
+  return {
+    id: profile.user_id,
+    avatar: profile.avatar_url || '',
+    fullName: profile.real_name || profile.username || 'Player',
+    roleType: profile.in_game_role || 'Role not set',
+    primaryGame: profile.primary_game_id || 'Game not set',
+    country: profile.country || 'Country not set',
+    followersCount: 0,
+    bio: profile.bio || 'No bio added yet.',
+    experience: [],
+    achievements: [],
+    skills: [],
+  };
+}
+
 export const PlayerProfile = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
   const [player, setPlayer] = useState<any>(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    apiGet('/api/players/p1').then(setPlayer).catch(() => undefined);
+    apiGet('/api/players/me/profile')
+      .then((data) => {
+        setPlayer(mapPlayerProfile(data.profile));
+        setError('');
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to load profile');
+      });
   }, []);
 
   return (
     <div className="max-w-5xl mx-auto px-4 pt-24 pb-12 space-y-6">
+      {error && (
+        <Card className="p-4 text-sm text-destructive">
+          {error}
+        </Card>
+      )}
+
       <Card className="p-6">
         <div className="flex items-center gap-4">
           <Avatar src={player?.avatar} fallback="P" size="xl" />
@@ -63,4 +97,3 @@ export const PlayerProfile = ({ onNavigate }: { onNavigate: (page: string) => vo
     </div>
   );
 };
-

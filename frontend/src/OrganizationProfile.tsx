@@ -1,16 +1,48 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Card, Avatar, Badge } from './components/UI';
 import { apiGet } from './api';
 
+function mapOrganizationProfile(profile: any) {
+  if (!profile) {
+    return null;
+  }
+
+  return {
+    id: profile.user_id,
+    logo: profile.logo_url || '',
+    name: profile.org_name || 'Organization',
+    location: profile.country || 'Location not set',
+    description: profile.description || 'No description added yet.',
+    followersCount: 0,
+    games: [],
+    roster: [],
+    jobs: [],
+  };
+}
+
 export const OrganizationProfile = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
   const [org, setOrg] = useState<any>(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    apiGet('/api/organizations/o1').then(setOrg).catch(() => undefined);
+    apiGet('/api/organizations/me/profile')
+      .then((data) => {
+        setOrg(mapOrganizationProfile(data.profile));
+        setError('');
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to load organization profile');
+      });
   }, []);
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-24 pb-12 space-y-6">
+      {error && (
+        <Card className="p-4 text-sm text-destructive">
+          {error}
+        </Card>
+      )}
+
       <Card className="p-6">
         <div className="flex items-center gap-4">
           <Avatar src={org?.logo} fallback="O" size="xl" />
@@ -66,4 +98,3 @@ export const OrganizationProfile = ({ onNavigate }: { onNavigate: (page: string)
     </div>
   );
 };
-

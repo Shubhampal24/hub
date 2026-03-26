@@ -1,5 +1,6 @@
 import PlayerService from '../services/playerService.js';
-import { sendSuccess } from '../utils/responseHandler.js';
+import { sendError, sendSuccess } from '../utils/responseHandler.js';
+import { isUuid } from '../utils/isUuid.js';
 
 export const getMyProfile = async (req, res, next) => {
     try {
@@ -34,6 +35,10 @@ export const updateMyProfile = async (req, res, next) => {
 export const getPlayerProfile = async (req, res, next) => {
     try {
         const { id } = req.params;
+        if (!isUuid(id)) {
+            return sendError(res, 'Invalid player id', 400);
+        }
+
         const profile = await PlayerService.getProfile(id);
         sendSuccess(res, { profile }, 'Player profile retrieved successfully');
     } catch (error) {

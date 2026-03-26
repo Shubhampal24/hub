@@ -1,5 +1,6 @@
 import OrgService from '../services/orgService.js';
-import { sendSuccess } from '../utils/responseHandler.js';
+import { sendError, sendSuccess } from '../utils/responseHandler.js';
+import { isUuid } from '../utils/isUuid.js';
 
 export const getMyOrgProfile = async (req, res, next) => {
     try {
@@ -31,6 +32,10 @@ export const updateMyOrgProfile = async (req, res, next) => {
 export const getOrgProfile = async (req, res, next) => {
     try {
         const { id } = req.params;
+        if (!isUuid(id)) {
+            return sendError(res, 'Invalid organization id', 400);
+        }
+
         const profile = await OrgService.getProfile(id);
         sendSuccess(res, { profile }, 'Organization profile retrieved successfully');
     } catch (error) {
